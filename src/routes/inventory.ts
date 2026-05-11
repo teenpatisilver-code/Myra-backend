@@ -159,7 +159,7 @@ router.patch(
 router.delete(
   "/inventory/:id",
   async (req: Request, res: Response): Promise<void> => {
-    const id = parseInt(req.params.id, 10);
+    const id = parseInt(req.params.id as string, 10);
 
     if (isNaN(id) || id <= 0) {
       res.status(400).json({
